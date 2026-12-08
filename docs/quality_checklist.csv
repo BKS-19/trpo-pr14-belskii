@@ -1,0 +1,7 @@
+check;status
+Console without errors;pass
+Stable keys;pass
+No prop mutation;pass
+Build passes;pass
+Error state exists;pass
+Tests pass;pass
