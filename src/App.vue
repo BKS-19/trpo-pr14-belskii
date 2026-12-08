@@ -1,4 +1,5 @@
 <script setup>
+import FilterControls from './components/FilterControls.vue'
 import ItemRow from './components/ItemRow.vue'
 import { useItemList } from './composables/useItemList.js'
 
@@ -11,21 +12,7 @@ const { items, query, status, loading, error, visibleItems, missingTitles, load,
     </header>
     <main class="wrap">
         <h1>Список элементов</h1>
-        <form class="toolbar" @submit.prevent>
-            <label>
-                Поиск по названию
-                <input v-model="query" type="search" placeholder="Например, Элемент 4">
-            </label>
-            <label>
-                Статус
-                <select v-model="status">
-                    <option value="all">Все</option>
-                    <option value="active">Активные</option>
-                    <option value="inactive">Неактивные</option>
-                </select>
-            </label>
-            <button type="button" class="button secondary" @click="reset">Сбросить</button>
-        </form>
+        <FilterControls v-model:query="query" v-model:status="status" @reset="reset" />
 
         <p v-if="missingTitles > 0 && !loading" class="state warning" role="status">
             Записи без названия — {{ missingTitles }}. В списке они обозначены как «Без названия».
