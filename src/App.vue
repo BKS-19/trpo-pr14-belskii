@@ -1,55 +1,8 @@
-<script>
+<script setup>
 import ItemRow from './components/ItemRow.vue'
-import { filterItems, normalizeItems } from './items.js'
-import { fetchItems } from './source.js'
+import { useItemList } from './composables/useItemList.js'
 
-export default {
-    components: { ItemRow },
-    data() {
-        return {
-            items: [],
-            query: '',
-            status: 'all',
-            loading: true,
-            error: ''
-        }
-    },
-    computed: {
-        visibleItems() {
-            return filterItems(this.items, this.query, this.status)
-        }
-    },
-    methods: {
-        async load() {
-            this.loading = true
-            this.error = ''
-
-            try {
-                const sample = new URLSearchParams(location.search).get('sample')
-                this.items = normalizeItems(await fetchItems(sample))
-            } catch (error) {
-                this.items = []
-                this.error = error instanceof Error ? error.message : 'Не удалось прочитать данные.'
-            } finally {
-                this.loading = false
-            }
-        },
-        toggle(id) {
-            const item = this.items.find((entry) => entry.id === id)
-
-            if (item) {
-                item.active = !item.active
-            }
-        },
-        reset() {
-            this.query = ''
-            this.status = 'all'
-        }
-    },
-    mounted() {
-        this.load()
-    }
-}
+const { items, query, status, loading, error, visibleItems, load, toggle, reset } = useItemList()
 </script>
 
 <template>
