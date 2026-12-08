@@ -100,3 +100,5 @@ input, select {
     .item { grid-template-columns: minmax(0, 1fr) max-content; }
     .item .button { grid-column: 1 / -1; justify-self: start; }
 }
+
+.warning { border-color: #bda06e; color: #684715; background: #fff8e9; }

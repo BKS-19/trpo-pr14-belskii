@@ -1,5 +1,5 @@
 import { computed, onMounted, ref } from 'vue'
-import { filterItems, normalizeItems } from '../items.js'
+import { filterByStatus, normalizeItems, searchByTitle } from '../items.js'
 import { fetchItems } from '../source.js'
 
 export function useItemList() {
@@ -8,7 +8,9 @@ export function useItemList() {
     const status = ref('all')
     const loading = ref(true)
     const error = ref('')
-    const visibleItems = computed(() => filterItems(items.value, query.value, status.value))
+    const matches = computed(() => searchByTitle(items.value, query.value))
+    const visibleItems = computed(() => filterByStatus(matches.value, status.value))
+    const missingTitles = computed(() => items.value.filter((item) => item.missingTitle).length)
 
     async function load() {
         loading.value = true
@@ -40,5 +42,5 @@ export function useItemList() {
 
     onMounted(load)
 
-    return { items, query, status, loading, error, visibleItems, load, toggle, reset }
+    return { items, query, status, loading, error, visibleItems, missingTitles, load, toggle, reset }
 }

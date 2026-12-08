@@ -10,27 +10,31 @@ export function normalizeItems(payload) {
             throw new Error('В списке есть запись с неверным или повторяющимся номером.')
         }
 
-        if (typeof item.title !== 'string' || item.title.trim() === '') {
-            throw new Error('В списке есть элемент без названия.')
-        }
+        const rawTitle = typeof item.title === 'string' ? item.title.trim() : ''
+        const title = rawTitle || 'Без названия'
 
         uniqueIds.add(item.id)
 
         return {
             id: item.id,
-            title: item.title.trim(),
+            title,
+            searchTitle: title.toLocaleLowerCase('ru'),
+            missingTitle: rawTitle === '',
             active: item.active === true
         }
     })
 }
 
-export function filterItems(items, query, status) {
+export function searchByTitle(items, query) {
     const term = query.trim().toLocaleLowerCase('ru')
 
-    return items.filter((item) => {
-        const matchesText = item.title.toLocaleLowerCase('ru').includes(term)
-        const matchesStatus = status === 'all' || item.active === (status === 'active')
+    return term === '' ? items : items.filter((item) => item.searchTitle.includes(term))
+}
 
-        return matchesText && matchesStatus
-    })
+export function filterByStatus(items, status) {
+    if (status === 'all') {
+        return items
+    }
+
+    return items.filter((item) => item.active === (status === 'active'))
 }

@@ -2,7 +2,7 @@
 import ItemRow from './components/ItemRow.vue'
 import { useItemList } from './composables/useItemList.js'
 
-const { items, query, status, loading, error, visibleItems, load, toggle, reset } = useItemList()
+const { items, query, status, loading, error, visibleItems, missingTitles, load, toggle, reset } = useItemList()
 </script>
 
 <template>
@@ -27,6 +27,9 @@ const { items, query, status, loading, error, visibleItems, load, toggle, reset 
             <button type="button" class="button secondary" @click="reset">Сбросить</button>
         </form>
 
+        <p v-if="missingTitles > 0 && !loading" class="state warning" role="status">
+            Записи без названия — {{ missingTitles }}. В списке они обозначены как «Без названия».
+        </p>
         <p v-if="loading" class="state" role="status">Загружаем список…</p>
         <div v-else-if="error" class="state error" role="alert">
             <p>{{ error }}</p>
